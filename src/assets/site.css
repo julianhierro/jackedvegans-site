@@ -431,3 +431,17 @@ p{margin:0 0 1em}
 @media (max-width:1000px){.hteam{grid-template-columns:repeat(3,1fr)}.hcoach--lead{grid-column:span 3;aspect-ratio:16/10}.hcoach--lead img{object-position:center 20%}}
 @media (max-width:560px){.hteam{grid-template-columns:1fr 1fr}.hcoach--lead{grid-column:span 2}}
 @media (min-width:1001px){.hteam{grid-template-columns:repeat(6,1fr);align-items:start}.hcoach--lead{aspect-ratio:253/300}.hcoach--lead img{object-position:center 15%}.hcoach--lead h3{font-size:22px}}
+@media (min-width:1001px){.hteam{grid-template-columns:repeat(7,1fr)}.hcoach h3{font-size:19px}}
+@media (max-width:1000px){.hteam{grid-template-columns:repeat(2,1fr)}.hcoach--lead{grid-column:span 2}}
+@media (min-width:561px) and (max-width:1000px){.hteam{grid-template-columns:repeat(3,1fr)}.hcoach--lead{grid-column:span 3}}
+
+/* testimonials with headlines */
+.tgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px}
+.tcard{grid-column:span 2;background:#171a17;border:1px solid #262a26;border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.tcard:nth-child(1),.tcard:nth-child(2){grid-column:span 3}
+.tcard .vid{border-radius:0;margin:0}
+.tcard__body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
+.tcard small{font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#7dd68f}
+.tcard h3{font-size:clamp(22px,2.2vw,30px);margin:0;color:#fff}
+.tcard blockquote{margin:6px 0 0;padding:0 0 0 14px;border-left:3px solid var(--green);color:#cfd5cf;font-size:15.5px;line-height:1.55;font-style:italic}
+@media (max-width:900px){.tgrid{grid-template-columns:1fr}.tcard,.tcard:nth-child(1),.tcard:nth-child(2){grid-column:auto}}

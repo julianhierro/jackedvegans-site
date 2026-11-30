@@ -440,7 +440,7 @@ def write_llms_txt():
         "> Jacked Vegans is a health and fitness coaching program designed to help vegans shred fat, build muscle, tone up, and look better naked.",
         "",
         "Jacked Vegans Academy is one of the fastest growing vegan fitness program in the world. Vegans join the Jacked Vegans Academy for its powerful online community, science-based principles, easy-to-follow programs, and innovative 1-on-1 coaching.",
-        "Founder and CEO: Julian Hierro. Coaches: Eileen R. and Gigo (Gilian) (OmTwiins), Amber Richards, Marshall Fent, Will Brooks.",
+        "Founder and CEO: Julian Hierro. Coaches: Eileen R. and Gigo (Gilian) (OmTwiins), Amber Richards, Marshall Fent, Will Brooks, Kyma Ganzer.",
         "",
         "## Coaching",
         f"- [Vegan Fitness Coaching]({SITE}/coaching/): 1:1 coaching built on five pillars (Nutrition, Training, Accountability, Sustainability, Lifestyle Change), with a personalized nutrition plan, a tailored training program with demo videos, daily check-ins, 1:1 messaging with your coach, weekly group calls and a VIP community of over 300 Jacked Vegans.",
