@@ -198,6 +198,7 @@ def page(path, seo_head, body, extra_head=""):
 </html>
 """
     doc = doc.replace("{{APPLY}}", APPLY)
+    doc = re.sub(r"\{\{INCLUDE:([\w.-]+)\}\}", lambda m: (SRC / "pages" / m.group(1)).read_text(), doc)
     doc = doc.replace("{{POPUP}}", POPUP).replace("{{STICKY}}", STICKY)
     if "{{WAYS}}" in doc:
         doc = doc.replace("{{WAYS}}", ways_html())
@@ -265,7 +266,8 @@ def build():
         seo = clean_yoast(pages_json[slug]["yoast_head"])
         page(path, seo, (SRC / "pages" / frag).read_text(), extra)
         built.append(path)
-    for v, name in (("a", "Split-screen squeeze"), ("b", "Course syllabus"), ("c", "Proof first + popup")):
+    for v, name in (("a", "Split-screen squeeze"), ("b", "Course syllabus"), ("c", "Proof first + popup"),
+                    ("b1", "Syllabus, dark timeline"), ("b2", "Syllabus, sticky form"), ("b3", "Syllabus, inbox preview")):
         page(f"/home-{v}/", f'<title>Home option {v.upper()}: {name} | Jacked Vegans</title><meta name="robots" content="noindex, nofollow">',
              (SRC / "pages" / f"home-{v}.html").read_text())
     built += build_blog()
@@ -412,7 +414,7 @@ def build_meta(paths):
         bots = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "anthropic-ai",
                 "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot", "Bingbot"]
         rules = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots)
-        (DIST / "robots.txt").write_text(f"User-agent: *\nDisallow: /home-a/\nDisallow: /home-b/\nDisallow: /home-c/\n\n{rules}Sitemap: {SITE}/sitemap.xml\n")
+        (DIST / "robots.txt").write_text(f"User-agent: *\nDisallow: /home-a/\nDisallow: /home-b/\nDisallow: /home-c/\nDisallow: /home-b1/\nDisallow: /home-b2/\nDisallow: /home-b3/\n\n{rules}Sitemap: {SITE}/sitemap.xml\n")
         (DIST / "CNAME").write_text("www.jackedvegans.com\n")
     write_llms_txt()
     urls = "".join(f"<url><loc>{SITE}{p}</loc></url>" for p in sorted(set(paths)))
