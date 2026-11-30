@@ -198,7 +198,8 @@ def page(path, seo_head, body, extra_head=""):
 </html>
 """
     doc = doc.replace("{{APPLY}}", APPLY)
-    doc = re.sub(r"\{\{INCLUDE:([\w.-]+)\}\}", lambda m: (SRC / "pages" / m.group(1)).read_text(), doc)
+    for _ in range(3):  # includes may contain includes
+        doc = re.sub(r"\{\{INCLUDE:([\w.-]+)\}\}", lambda m: (SRC / "pages" / m.group(1)).read_text(), doc)
     doc = doc.replace("{{POPUP}}", POPUP).replace("{{STICKY}}", STICKY)
     if "{{WAYS}}" in doc:
         doc = doc.replace("{{WAYS}}", ways_html())

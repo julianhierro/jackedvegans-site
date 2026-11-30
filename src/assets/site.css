@@ -417,3 +417,17 @@ p{margin:0 0 1em}
 .b3-copy .hero__sub{font-size:18px;margin-bottom:18px}
 .b2-top .hero__sub{color:var(--ink-2)}
 @media (max-width:900px){.b2-form__img{display:none}}
+
+/* home coaching team */
+.hteam{display:grid;grid-template-columns:1.4fr repeat(5,1fr);gap:16px;align-items:stretch}
+.hcoach{position:relative;border-radius:18px;overflow:hidden;text-decoration:none;color:#fff;background:#111;display:block;aspect-ratio:253/300}
+.hcoach img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.hcoach:hover img{transform:scale(1.04)}
+.hcoach div{position:absolute;inset:auto 0 0 0;padding:40px 14px 14px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.hcoach h3{font-size:22px;margin:0}
+.hcoach span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7dd68f}
+.hcoach--lead{aspect-ratio:auto}
+.hcoach--lead h3{font-size:30px}
+@media (max-width:1000px){.hteam{grid-template-columns:repeat(3,1fr)}.hcoach--lead{grid-column:span 3;aspect-ratio:16/10}.hcoach--lead img{object-position:center 20%}}
+@media (max-width:560px){.hteam{grid-template-columns:1fr 1fr}.hcoach--lead{grid-column:span 2}}
+@media (min-width:1001px){.hteam{grid-template-columns:repeat(6,1fr);align-items:start}.hcoach--lead{aspect-ratio:253/300}.hcoach--lead img{object-position:center 15%}.hcoach--lead h3{font-size:22px}}
