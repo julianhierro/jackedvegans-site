@@ -1,3 +1,4 @@
 _source/html/
 .DS_Store
 dist/
+.imgcache/

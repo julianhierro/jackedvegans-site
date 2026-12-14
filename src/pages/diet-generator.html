@@ -1,78 +1,134 @@
-<section class="phero" style="padding:56px 0 48px"><div class="wrap"><span class="eyebrow">Free Tools</span><h1>Diet Generator</h1></div></section>
-
-<section class="sec--tight">
-  <div class="wrap dg">
-    <div class="dg__side">
-      <div class="card guide">
-        <h3>How to use the generator</h3>
-        <ol>
-          <li><b>Your details.</b> Enter your name, email, bodyweight in pounds, height in feet and inches, age and gender.</li>
-          <li><b>Activity level.</b> Go by your daily steps. Moderately active is 6k to 14k steps a day. Very active is 14k to 20k.</li>
-          <li><b>Goal.</b> Pick Maintain, Lose or Gain. If you pick Lose or Gain, a goal weight fills in for you. Change it if you want to. For a fat loss phase, aim to lose 5% to 10% of your bodyweight. For a muscle gain phase, aim to gain 5% to 10%.</li>
-          <li><b>Body fat.</b> Not sure what yours is? Find the photo in the chart below that looks most like you and use that number.</li>
-          <li><b>Generate your diet.</b> You'll get your daily protein, carbs, fats and calories.</li>
-          <li><b>Split it into meals.</b> Choose 2 to 5 meals a day. The table divides your macros evenly across them. Eat your first meal, then the next one 3 to 5 hours later, with 1 to 2 cups of veggies at every meal.</li>
-          <li><b>Check your carbs.</b> If they come out below 100 grams, go back and choose a higher activity level.</li>
-        </ol>
-        <p class="hint" style="margin:0">If you picked Lose or Gain, you'll also see your goal weight and how many weeks it should take to get there.</p>
-      </div>
-      <div class="card">
-        <h3>Reference Body Fat</h3>
-        <img src="/assets/body-fat-reference.jpg" width="470" height="300" alt="Body fat percentage reference chart" loading="lazy" style="margin:0 auto">
-      </div>
-    </div>
-
-    <form class="card form dg__form" id="dietForm" novalidate>
-      <h3>Diet Calculator</h3>
-      <div class="row">
-        <div class="field"><label for="dg-name">Name:</label><input id="dg-name" name="name" placeholder="Enter your full name..." required autocomplete="name"></div>
-        <div class="field"><label for="dg-email">Email:</label><input id="dg-email" name="email" type="email" placeholder="Enter your email..." required autocomplete="email"></div>
-      </div>
-      <div class="row">
-        <div class="field"><label for="dg-weight">Bodyweight (lbs):</label><input id="dg-weight" name="weight" type="number" inputmode="decimal" min="1" max="500" placeholder="Pounds..." required></div>
-        <div class="field"><label for="dg-feet">Height:</label>
-          <div class="row" style="gap:10px"><input id="dg-feet" name="feet" type="number" min="0" max="8" placeholder="Feet..." required aria-label="Feet"><input name="inches" type="number" min="0" max="11" placeholder="Inches..." required aria-label="Inches"></div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="field"><label for="dg-age">Age:</label><input id="dg-age" name="age" type="number" min="1" max="120" placeholder="Enter Age..." required></div>
-        <div class="field"><label>Gender:</label>
-          <div class="seg"><label><input type="radio" name="gender" value="0" checked><span>Male</span></label><label><input type="radio" name="gender" value="1"><span>Female</span></label></div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="field"><label>Activity level:</label>
-          <div class="seg"><label><input type="radio" name="activityLevel" value="2" checked><span>Moderately active</span></label><label><input type="radio" name="activityLevel" value="3"><span>Very active</span></label></div>
-          <small class="hint"><b>Moderately active</b>: 6k - 14k steps per day<br><b>Very active</b>: 14k - 20k steps per day</small>
-        </div>
-        <div class="field"><label>Steps per day:</label><div class="pill" id="dg-steps">6k - 14k</div></div>
-      </div>
-      <div class="field"><label>Goal:</label>
-        <div class="seg seg--3"><label><input type="radio" name="goal" value="1" checked><span>Maintain</span></label><label><input type="radio" name="goal" value="0"><span>Lose</span></label><label><input type="radio" name="goal" value="2"><span>Gain</span></label></div>
-      </div>
-      <div class="row">
-        <div class="field" id="dg-goalwrap" hidden><label for="dg-goal">Goal Weight:</label><input id="dg-goal" name="goalWeight" type="number" placeholder="Pounds...">
-          <small class="hint" data-goal="0">For fat loss phases, it is recommended to lose between <b>5% - 10%</b> of your bodyweight per phase.</small>
-          <small class="hint" data-goal="2">For muscle gain phases, it is recommended to gain between <b>5% and 10%</b> of your total bodyweight per phase.</small>
-        </div>
-        <div class="field"><label for="dg-bf">Body Fat (%):</label><input id="dg-bf" name="bodyFat" type="number" min="0" max="100" placeholder="0-100%" required></div>
-      </div>
-      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-      <button class="btn" type="submit">Generate diet</button>
-      <p class="form__msg" role="status" aria-live="polite"></p>
-    </form>
+<section class="calc-hero">
+  <div class="wrap">
+    <span class="eyebrow">Free Tools · Diet Generator</span>
+    <h1>Vegan Calorie <span class="hl">Calculator</span></h1>
+    <p class="calc-hero__sub">This vegan calorie calculator will tell you how many calories, how much protein, carbs and fats you need to accomplish your goals.</p>
+    <ul class="calc-hero__pts">
+      <li>Calories, protein, carbs &amp; fats</li>
+      <li>Split into 2 to 5 meals</li>
+      <li>Your goal weight timeline</li>
+      <li>US or metric units</li>
+    </ul>
   </div>
 </section>
 
-<section class="sec--tight" id="dg-results" hidden>
+<section class="calc-wrap">
+  <div class="wrap calc">
+    <form class="calc__form card" id="dietForm" novalidate>
+      <ol class="calc__steps" aria-hidden="true"><li class="on">You</li><li>Activity &amp; goal</li><li>Body fat</li><li>Your plan</li></ol>
+
+      <!-- step 1 -->
+      <fieldset class="step on" data-step="1">
+        <legend>About you</legend>
+        <div class="field"><span class="field-label">Units</span>
+          <div class="seg"><label><input type="radio" name="units" value="us" checked><span>US (lbs, ft)</span></label><label><input type="radio" name="units" value="metric"><span>Metric (kg, cm)</span></label></div>
+        </div>
+        <div class="field"><span class="field-label">Gender:</span>
+          <div class="seg"><label><input type="radio" name="gender" value="0" checked><span>Male</span></label><label><input type="radio" name="gender" value="1"><span>Female</span></label></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="dg-age">Age:</label><input id="dg-age" name="age" type="number" inputmode="numeric" min="14" max="100" placeholder="Enter Age..." required></div>
+          <div class="field u-us"><label for="dg-weight">Bodyweight (lbs):</label><input id="dg-weight" name="weight" type="number" inputmode="decimal" min="60" max="700" step="0.1" placeholder="Pounds..." required></div>
+          <div class="field u-metric"><label for="dg-kg">Bodyweight (kg):</label><input id="dg-kg" name="kg" type="number" inputmode="decimal" min="27" max="320" step="0.1" placeholder="Kilograms..."></div>
+        </div>
+        <div class="field u-us"><label for="dg-feet">Height:</label>
+          <div class="row row--tight"><div class="suffix" data-s="ft"><input id="dg-feet" name="feet" type="number" inputmode="numeric" min="3" max="8" placeholder="Feet..." required aria-label="Feet"></div><div class="suffix" data-s="in"><input name="inches" type="number" inputmode="numeric" min="0" max="11" placeholder="Inches..." aria-label="Inches"></div></div>
+        </div>
+        <div class="field u-metric"><label for="dg-cm">Height (cm):</label><input id="dg-cm" name="cm" type="number" inputmode="numeric" min="100" max="250" placeholder="Centimeters..."></div>
+        <div class="step__nav"><span></span><button class="btn" type="button" data-next>Next: activity &amp; goal →</button></div>
+      </fieldset>
+
+      <!-- step 2 -->
+      <fieldset class="step" data-step="2">
+        <legend>Activity level &amp; goal</legend>
+        <div class="field"><span class="field-label">Activity level:</span>
+          <div class="cards cards--4">
+            <label><input type="radio" name="activityLevel" value="1"><span><b>Lightly active</b><small>Under 6k steps per day</small></span></label>
+            <label><input type="radio" name="activityLevel" value="2" checked><span><b>Moderately active</b><small>6k - 14k steps per day</small></span></label>
+            <label><input type="radio" name="activityLevel" value="3"><span><b>Very active</b><small>14k - 20k steps per day</small></span></label>
+            <label><input type="radio" name="activityLevel" value="4"><span><b>Extremely active</b><small>20k+ steps per day</small></span></label>
+          </div>
+        </div>
+        <div class="field"><span class="field-label">Goal:</span>
+          <div class="cards cards--3">
+            <label><input type="radio" name="goal" value="0"><span><b>Lose</b><small>Fat loss phase</small></span></label>
+            <label><input type="radio" name="goal" value="1" checked><span><b>Maintain</b><small>Stay where you are</small></span></label>
+            <label><input type="radio" name="goal" value="2"><span><b>Gain</b><small>Muscle gain phase</small></span></label>
+          </div>
+        </div>
+        <div class="field" id="dg-goalwrap" hidden><label for="dg-goal">Goal Weight (<span class="u-lbl">lbs</span>):</label><input id="dg-goal" name="goalWeight" type="number" inputmode="decimal" step="0.1" placeholder="Goal weight...">
+          <small class="hint" data-goal="0">For fat loss phases, it is recommended to lose between <b>5% - 10%</b> of your bodyweight per phase.</small>
+          <small class="hint" data-goal="2">For muscle gain phases, it is recommended to gain between <b>5% and 10%</b> of your total bodyweight per phase.</small>
+        </div>
+        <div class="step__nav"><button class="btn btn--ghost" type="button" data-prev>← Back</button><button class="btn" type="button" data-next>Next: body fat →</button></div>
+      </fieldset>
+
+      <!-- step 3 -->
+      <fieldset class="step" data-step="3">
+        <legend>Body fat</legend>
+        <p class="hint" style="margin-top:0">Not sure what yours is? Tap the body that looks most like yours.</p>
+        <div class="bf" id="dg-bfpick" role="radiogroup" aria-label="Reference body fat"></div>
+        <div class="field bf-exact"><label for="dg-bf">Body Fat (%):</label>
+          <div class="bf-row"><input id="dg-bfr" type="range" min="5" max="45" step="0.5" value="20" aria-label="Body fat slider"><div class="suffix" data-s="%"><input id="dg-bf" name="bodyFat" type="number" inputmode="decimal" min="3" max="60" step="0.5" placeholder="0-100%" required></div></div>
+        </div>
+        <div class="step__nav"><button class="btn btn--ghost" type="button" data-prev>← Back</button><button class="btn" type="button" data-next>Next: get my plan →</button></div>
+      </fieldset>
+
+      <!-- step 4 -->
+      <fieldset class="step" data-step="4">
+        <legend>Where should we send your plan?</legend>
+        <p class="hint" style="margin-top:0">Your daily protein, carbs, fats and calories, split into meals, plus your goal timeline.</p>
+        <div class="field"><label for="dg-name">Name:</label><input id="dg-name" name="name" placeholder="Enter your full name..." required autocomplete="name"></div>
+        <div class="field"><label for="dg-email">Email:</label><input id="dg-email" name="email" type="email" placeholder="Enter your email..." required autocomplete="email"></div>
+        <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="step__nav"><button class="btn btn--ghost" type="button" data-prev>← Back</button><button class="btn" type="submit">Generate diet</button></div>
+        <p class="form__msg" role="status" aria-live="polite"></p>
+      </fieldset>
+    </form>
+
+    <aside class="calc__live" aria-live="polite">
+      <div class="live card card--dark">
+        <span class="eyebrow" style="color:#7dd68f">Live estimate</span>
+        <div class="live__num"><b id="lv-cal">----</b><span>Calories per day</span></div>
+        <dl class="live__rows">
+          <div><dt>Base metabolism (BMR)</dt><dd id="lv-bmr">—</dd></div>
+          <div><dt>Maintenance calories</dt><dd id="lv-tdee">—</dd></div>
+          <div><dt>Goal adjustment</dt><dd id="lv-adj">—</dd></div>
+        </dl>
+        <div class="live__lock"><span>🔒</span><p>Protein, carbs, fats and your meal-by-meal split unlock in the last step.</p></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="res" id="dg-results" hidden>
   <div class="wrap">
-    <div class="macros">
-      <div class="macro macro--p"><b id="r-protein"></b><span>Proteins</span></div>
-      <div class="macro macro--c"><b id="r-carbs"></b><span>Carbohydrates</span></div>
-      <div class="macro macro--f"><b id="r-fats"></b><span>Fats</span></div>
-      <div class="macro macro--k"><b id="r-cal"></b><span>Calories</span></div>
+    <div class="res__head">
+      <div><span class="eyebrow">Your diet</span><h2 id="r-title">Your Plan</h2><p class="res__sum" id="r-sum"></p></div>
+      <div class="res__tools">
+        <button class="btn btn--ghost btn--sm" type="button" id="r-share">Copy link</button>
+        <button class="btn btn--ghost btn--sm" type="button" onclick="print()">Print / save PDF</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="r-edit">Change my answers</button>
+      </div>
     </div>
-    <p class="dg-warn"><strong>Warning:</strong> if carbs are below 100, please choose a higher activity level.</p>
+
+    <div class="res__top">
+      <div class="macros">
+        <div class="macro macro--p"><b id="r-protein"></b><span>Proteins</span><small id="r-protein-x"></small></div>
+        <div class="macro macro--c"><b id="r-carbs"></b><span>Carbohydrates</span><small id="r-carbs-x"></small></div>
+        <div class="macro macro--f"><b id="r-fats"></b><span>Fats</span><small id="r-fats-x"></small></div>
+        <div class="macro macro--k"><b id="r-cal"></b><span>Calories</span><small>per day</small></div>
+      </div>
+      <figure class="donut card">
+        <svg viewBox="0 0 42 42" width="190" height="190" role="img" aria-labelledby="donut-t"><title id="donut-t">Where your calories come from</title>
+          <circle cx="21" cy="21" r="15.915" fill="none" stroke="#eee" stroke-width="6"/>
+          <g id="donut"></g>
+          <text x="21" y="20.5" text-anchor="middle" class="donut__n" id="donut-n"></text><text x="21" y="25.5" text-anchor="middle" class="donut__l">kcal</text>
+        </svg>
+        <figcaption id="donut-key"></figcaption>
+      </figure>
+    </div>
+    <p class="dg-warn" id="r-warn" hidden><strong>Warning:</strong> if carbs are below 100, please choose a higher activity level.</p>
 
     <div class="dg-meals">
       <span class="field-label">Meals per day:</span>
@@ -83,7 +139,6 @@
         <label><input type="radio" name="meals" value="5"><span>5</span></label>
       </div>
     </div>
-
     <div class="dg-table">
       <table>
         <thead><tr><th>Time</th><th>Proteins</th><th>Carbs</th><th>Fats</th><th>Veggies</th></tr></thead>
@@ -96,103 +151,83 @@
       </table>
     </div>
 
-    <div class="dg-goal" id="dg-goalcards" hidden>
-      <div><b id="r-goalw"></b><span>Goal Weight</span></div>
-      <div><b id="r-weeks"></b><span>Weeks To Go</span></div>
+    <div class="goalplan card" id="dg-goalcards" hidden>
+      <div class="dg-goal">
+        <div><b id="r-goalw"></b><span>Goal Weight</span></div>
+        <div><b id="r-weeks"></b><span>Weeks To Go</span></div>
+        <div><b id="r-date"></b><span>Target date</span></div>
+      </div>
+      <svg class="chart" id="r-chart" viewBox="0 0 640 220" preserveAspectRatio="none" role="img" aria-label="Projected bodyweight week by week"></svg>
+    </div>
+
+    <div class="res__more">
+      <div class="card">
+        <h3>Hit your protein on plants</h3>
+        <p>My Favorite 24 Plant-based Protein Sources:</p>
+        <ul class="srcs">
+          <li>Tempeh</li><li>Nutritional yeast</li><li>Tofu</li><li>Seitan</li><li>Spirulina</li><li>Plant-based protein powder</li><li>Mock meat products</li><li>Lentils</li><li>Edamame</li><li>Wild rice</li><li>Kidney beans</li><li>Black beans</li><li>Brussels sprouts</li><li>Hemp seeds</li><li>Chia seeds</li><li>Chickpeas</li><li>Peanuts</li><li>Almonds</li><li>Oats</li><li>Quinoa</li><li>Spelt</li><li>Teff</li><li>Ezekiel bread</li><li>Vegan protein bars</li>
+        </ul>
+        <a href="/24-plant-based-protein-sources-for-a-vegan-diet/">24 Plant-Based Protein Sources For A Vegan Diet →</a>
+      </div>
+      <a class="card nextcard nextcard--challenge" href="{{CHALLENGE}}">
+        <span class="eyebrow" style="color:#7dd68f">New: 7-Day High Protein Vegan Challenge</span>
+        <q>Give me 7 days and I'll build you a <span class="hl">high protein</span> plant-based diet you'll love eating</q>
+        <img src="/assets/challenge-stack.webp" alt="7-Day High Protein Vegan Challenge" loading="lazy" width="560" height="373">
+        <span class="btn">Get the challenge →</span>
+      </a>
+      <div class="card nextcard">
+        <span class="eyebrow">Free Consultation</span>
+        <h3>Book a free 20 min call</h3>
+        <p>The goal of this quick call is to go over your fitness goals and struggles, and figure out if we can help you accomplish your vegan fitness and health goals.</p>
+        <a class="btn" href="{{APPLY}}">Apply for coaching</a>
+      </div>
     </div>
   </div>
 </section>
 
-<script>
-(() => {
-  // Formulas are the same as the original Jacked Vegans diet generator (Harris-Benedict BMR,
-  // activity multiplier, ±1% / 0.5% bodyweight per week, protein by body fat, fat 0.25-0.3 g/lb).
-  const f = document.getElementById("dietForm");
-  const $ = (id) => document.getElementById(id);
-  const val = (n) => (f.querySelector(`[name="${n}"]:checked`) || f.elements[n]).value;
-  const STEPS = { 2: "6k - 14k", 3: "14k - 20k", 4: "20k+" };
-  let diet = null;
+<section class="sec sec--white" id="how">
+  <div class="wrap calc-info">
+    <div class="prose">
+      <h2>How to use the <span class="hl">generator</span></h2>
+      <ol>
+        <li><b>Your details.</b> Enter your bodyweight, height, age and gender, in pounds and feet or in kilograms and centimeters.</li>
+        <li><b>Activity level.</b> Go by your daily steps. Moderately active is 6k to 14k steps a day. Very active is 14k to 20k.</li>
+        <li><b>Goal.</b> Pick Maintain, Lose or Gain. If you pick Lose or Gain, a goal weight fills in for you. Change it if you want to. For a fat loss phase, aim to lose 5% to 10% of your bodyweight. For a muscle gain phase, aim to gain 5% to 10%.</li>
+        <li><b>Body fat.</b> Not sure what yours is? Tap the body that looks most like yours and use that number.</li>
+        <li><b>Generate your diet.</b> You'll get your daily protein, carbs, fats and calories.</li>
+        <li><b>Split it into meals.</b> Choose 2 to 5 meals a day. The table divides your macros evenly across them. Eat your first meal, then the next one 3 to 5 hours later, with 1 to 2 cups of veggies at every meal.</li>
+        <li><b>Check your carbs.</b> If they come out below 100 grams, go back and choose a higher activity level.</li>
+      </ol>
+      <p>If you picked Lose or Gain, you'll also see your goal weight and how many weeks it should take to get there.</p>
+    </div>
+    <div class="prose">
+      <h2>How the numbers are <span class="hl">calculated</span></h2>
+      <table class="method">
+        <tr><th>Calories</th><td>Your base metabolism (Harris-Benedict equation), multiplied by your activity level: 1.375 lightly active, 1.55 moderately active, 1.725 very active, 1.9 extremely active.</td></tr>
+        <tr><th>Lose</th><td>A deficit sized to lose about 1% of your bodyweight per week.</td></tr>
+        <tr><th>Gain</th><td>A surplus sized to gain about 0.5% of your bodyweight per week.</td></tr>
+        <tr><th>Protein</th><td>Set by bodyweight and body fat: 1 g per lb when you're lean, stepping down to 0.6 g per lb at higher body fat.</td></tr>
+        <tr><th>Fats</th><td>0.25 g per lb of bodyweight for men, 0.3 g per lb for women.</td></tr>
+        <tr><th>Carbs</th><td>Whatever calories are left after protein and fats.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
 
-  function syncGoal() {
-    const g = val("goal"), w = parseInt(f.elements.weight.value, 10);
-    $("dg-goalwrap").hidden = g === "1";
-    f.querySelectorAll(".hint[data-goal]").forEach((h) => (h.hidden = h.dataset.goal !== g));
-    if (w) {
-      if (g === "2") f.elements.goalWeight.value = Math.round(w + 0.05 * w);
-      if (g === "0") f.elements.goalWeight.value = Math.round(0.9 * w);
-    }
-  }
-  f.addEventListener("change", (e) => {
-    if (e.target.name === "activityLevel") $("dg-steps").textContent = STEPS[val("activityLevel")];
-    if (e.target.name === "goal" || e.target.name === "weight") syncGoal();
-  });
-  syncGoal();
+<section class="sec">
+  <div class="wrap narrow">
+    <h2 class="center">Diet Generator <span class="hl">FAQ</span></h2>
+    <div class="faq">
+      {{CALC_FAQ}}
+    </div>
+  </div>
+</section>
 
-  function calc(e) {
-    const n = +e.age, t = +e.weight, a = 12 * +e.feet + +e.inches;
-    let r = e.goalWeight ? +e.goalWeight : null, c = 0, s = 0, i = 0, l = 0, o = null;
-    const mult = { 0: 1.2, 1: 1.375, 2: 1.55, 3: 1.725, 4: 1.9 }[e.activityLevel] || 1;
-    const bf = +e.bodyFat;
-    if (e.gender === "1") {
-      const d = (655 + 4.35 * t + 4.7 * a - 4.7 * n) * mult;
-      c = e.goal === "0" ? d - (0.01 * t * 3500) / 7 : e.goal === "2" ? d + (0.005 * t * 3500) / 7 : d;
-      i = 0.3 * t;
-      s = bf <= 20 ? t : bf <= 24 ? 0.9 * t : bf < 30 ? 0.8 * t : 0.6 * t;
-    } else {
-      const d = (66 + 6.23 * t + 12.7 * a - 6.8 * n) * mult;
-      c = e.goal === "0" ? d - (0.01 * t * 3500) / 7 : e.goal === "2" ? d + (0.005 * t * 3500) / 7 : d;
-      i = 0.25 * t;
-      s = bf < 12 ? t : bf <= 14 ? 0.9 * t : bf < 30 ? 0.8 * t : 0.6 * t;
-    }
-    l = Math.max(0, (c - 9 * i - 4 * s) / 4);
-    if (r && e.goal === "0") o = (t - r) / (0.01 * t);
-    else if (r && e.goal === "2") o = (r - t) / (0.005 * t);
-    else r = 0;
-    return { calories: c, protein: s, fats: i, carbohydrates: l, weeksToGo: o, goalWeight: r };
-  }
+<section class="sec sec--white">
+  <div class="wrap">
+    <h2>Read <span class="hl">Blog</span></h2>
+    {{POSTS:how-to-stay-in-a-calorie-deficit-without-going-nuts-13-tips,how-to-gain-weight-as-a-vegan,24-plant-based-protein-sources-for-a-vegan-diet,vegan-bodybuilding-how-to-build-muscle-on-a-plant-based-diet,do-vegans-lose-weight,10-tips-to-lose-weight-on-a-vegan-diet}}
+  </div>
+</section>
 
-  function render() {
-    const m = +document.querySelector("[name=meals]:checked").value, F = Math.floor;
-    $("r-protein").textContent = F(diet.protein);
-    $("r-carbs").textContent = F(diet.carbohydrates);
-    $("r-fats").textContent = F(diet.fats);
-    $("r-cal").textContent = F(diet.calories);
-    let rows = "";
-    for (let p = 1; p <= m; p++) {
-      rows += `<tr><td>Meal ${p}: ${p === 1 ? "First meal of the day" : "3-5 hours later"}</td>
-        <td><span class="chip chip--p">${F(diet.protein / m)} grams</span></td>
-        <td><span class="chip chip--c">${F(diet.carbohydrates / m)} grams</span></td>
-        <td><span class="chip chip--f">${F(diet.fats / m)} grams</span></td>
-        <td><span class="chip chip--k">1-2 cups</span></td></tr>`;
-    }
-    $("dg-rows").innerHTML = rows;
-    $("t-p").textContent = F(diet.protein) + " grams";
-    $("t-c").textContent = F(diet.carbohydrates) + " grams";
-    $("t-f").textContent = F(diet.fats) + " grams";
-    $("t-k").textContent = F(diet.calories);
-    $("dg-goalcards").hidden = !(diet.goalWeight > 0);
-    $("r-goalw").textContent = diet.goalWeight;
-    $("r-weeks").textContent = Math.abs(F(diet.weeksToGo || 0));
-  }
-  $("dg-mealsel").addEventListener("change", () => diet && render());
-
-  f.addEventListener("submit", (ev) => {
-    ev.preventDefault();
-    const msg = f.querySelector(".form__msg");
-    if (!f.reportValidity()) return;
-    const data = Object.fromEntries(new FormData(f));
-    data.page = location.href;
-    // lead goes to GHL with the same tags the old generator used; don't block the result on it
-    fetch("https://jv-site-forms.julianhierro.workers.dev/diet-generator", {
-      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data),
-    }).catch(() => {});
-    if (window.gtag) gtag("event", "generate_lead", { form: "diet-generator" });
-    msg.textContent = "";
-    diet = calc(data);
-    render();
-    const res = $("dg-results");
-    res.hidden = false;
-    res.scrollIntoView({ behavior: "smooth", block: "start" });
-  });
-})();
-</script>
+<script src="/assets/calc.js?v={{V}}" defer></script>
