@@ -328,6 +328,10 @@ NEW_PAGES = [
      "Vegan Before and After Transformations | Jacked Vegans",
      "Client Results. You're Next! Jacked Vegans client before and after photos, video testimonials and Trustpilot reviews from vegans who lost fat and built muscle on a plant-based diet.",
      "/wp-content/uploads/2023/06/jackedvengas-clients-transformations.jpg"),
+    ("/media-team/", "media-team.html", "Media Team",
+     "Jacked Vegans Media Team",
+     "Jacked Vegans Media Team.",
+     "/wp-content/uploads/2023/07/jacked-vegans-slider-2.jpg"),
 ]
 
 # Old URLs with no real content (theme demo pages, WooCommerce plumbing) -> closest real page.
